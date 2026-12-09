@@ -5,7 +5,7 @@
 media:
   input: "web ainho/fotos"
   output: /fotos
-  categories: [image]
+  categories: [image, video]
 
 content:
   - name: estilismo
@@ -19,7 +19,7 @@ content:
         label: Fotos
         type: image
         list: true
-        description: La primera es la que se ve en la galería. Las demás aparecen al ampliarla. Si la pieza es un vídeo, déjalo vacío.
+        description: Las fotos verticales salen de dos en dos y las horizontales solas a pantalla completa. Si la pieza es un vídeo, déjalo vacío.
       - name: video
         label: Vídeo (enlace de YouTube)
         type: string
@@ -27,11 +27,11 @@ content:
       - name: titulo
         label: Título
         type: string
-        description: Primera línea del pie, en mayúsculas. Por ejemplo «Asistencia a Davide Andreatta».
+        description: Sale en los créditos al pulsar el punto de abajo. Por ejemplo «Asistencia a Davide Andreatta».
       - name: subtitulo
         label: Subtítulo
         type: string
-        description: Segunda línea del pie. Por ejemplo la revista o la marca.
+        description: Por ejemplo la revista o la marca.
       - name: asistencia
         label: Es una asistencia (lleva el ✱)
         type: boolean
@@ -48,7 +48,7 @@ content:
         label: Fotos
         type: image
         list: true
-        description: La primera es la que se ve en la galería. Las demás aparecen al ampliarla. Si la pieza es un vídeo, déjalo vacío.
+        description: Las fotos verticales salen de dos en dos y las horizontales solas a pantalla completa. Si la pieza es un vídeo, déjalo vacío.
       - name: video
         label: Vídeo (enlace de YouTube)
         type: string
@@ -56,11 +56,11 @@ content:
       - name: titulo
         label: Título
         type: string
-        description: Primera línea del pie, en mayúsculas. Por ejemplo «Asistencia a Davide Andreatta».
+        description: Sale en los créditos al pulsar el punto de abajo. Por ejemplo «Asistencia a Davide Andreatta».
       - name: subtitulo
         label: Subtítulo
         type: string
-        description: Segunda línea del pie. Por ejemplo la revista o la marca.
+        description: Por ejemplo la revista o la marca.
       - name: asistencia
         label: Es una asistencia (lleva el ✱)
         type: boolean
@@ -77,7 +77,7 @@ content:
         label: Fotos
         type: image
         list: true
-        description: La primera es la que se ve en la galería. Las demás aparecen al ampliarla. Si la pieza es un vídeo, déjalo vacío.
+        description: Las fotos verticales salen de dos en dos y las horizontales solas a pantalla completa. Si la pieza es un vídeo, déjalo vacío.
       - name: video
         label: Vídeo (enlace de YouTube)
         type: string
@@ -85,11 +85,11 @@ content:
       - name: titulo
         label: Título
         type: string
-        description: Primera línea del pie, en mayúsculas. Por ejemplo «Asistencia a Davide Andreatta».
+        description: Sale en los créditos al pulsar el punto de abajo. Por ejemplo «Asistencia a Davide Andreatta».
       - name: subtitulo
         label: Subtítulo
         type: string
-        description: Segunda línea del pie. Por ejemplo la revista o la marca.
+        description: Por ejemplo la revista o la marca.
       - name: asistencia
         label: Es una asistencia (lleva el ✱)
         type: boolean
@@ -101,18 +101,13 @@ content:
     path: "web ainho/content/inicio.json"
     format: json
     fields:
+      - name: video_portada
+        label: Vídeo de portada
+        type: file
+        description: Vídeo en .mp4, sin sonido (se reproduce en bucle a pantalla completa). Mejor que pese menos de 5 MB.
       - name: frase
-        label: Frase de presentación
+        label: Frase de presentación (no se ve en la web, la usan los buscadores)
         type: string
-      - name: portada_estilismo
-        label: Foto de la tarjeta «Estilismo»
-        type: image
-      - name: portada_set_design
-        label: Foto de la tarjeta «Set Designer»
-        type: image
-      - name: portada_personal
-        label: Foto de la tarjeta «Obra personal»
-        type: image
 
   - name: sobre-mi
     label: Sobre mí y contacto

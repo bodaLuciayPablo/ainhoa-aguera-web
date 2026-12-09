@@ -2,53 +2,278 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ainhoa Agüera — Estilista de moda</title>
-<meta name="description" content="Ainhoa Agüera. Artista multidisciplinar y estilista de moda. Estilismo, Set Designer y obra personal.">
+<meta name="description" content="Ainhoa Agüera. Artista multidisciplinar y estilista de moda. Estilismo, set design y obra personal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Todo el contenido (fotos, textos, vídeo de portada) viene de content/*.json,
+   que Ainhoa edita desde Pages CMS. Este archivo solo lo pinta.
+   Portada: vídeo a sangre + nombre grande + menú arriba.
+   Secciones: pliegos de fotos; verticales de dos en dos pegadas a los cantos sobre blanco,
+   horizontales y vídeos a sangre; menú en el centro; punto abajo = créditos. */
+:root{--paper:#fff;--ink:#111;--mute:#8a877f;--sans:'Inter Tight',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:#111;color:#fff;font:11.5px/1.3 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;letter-spacing:inherit}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Portada */
+.hero{position:fixed;inset:0;background:#8fa3b0 url(/fotos/portada.jpg) center/cover}
+.hero video{width:100%;height:100%;object-fit:cover;display:block}
+.welcome{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;pointer-events:none;transition:opacity .45s}
+.welcome h1{font:400 clamp(56px,12.5vw,220px)/.86 var(--sans);letter-spacing:-.06em;color:#fff}
+body:not(.home) .welcome{opacity:0}
+
+/* Pase de fotos */
+.set{position:fixed;inset:0;z-index:10;background:var(--paper);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.set.on{opacity:1;visibility:visible;transition:opacity .45s}
+body.light .set{color:#fff}
+.slide{position:absolute;inset:0;overflow:hidden;transition:opacity .35s}
+.slide.fade{opacity:0}
+.slide img{position:absolute;display:block}
+.slide.duo img,.slide.solo img{top:12vh;height:76vh;width:auto;max-width:calc(50vw - 210px);object-fit:cover}
+.slide img.l{left:0}.slide img.r{right:0}
+.slide.full img{inset:0;width:100%;height:100%;object-fit:cover}
+.slide.yt{background:#000}
+.slide.yt iframe{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
+.hit{position:absolute;top:0;bottom:0;width:50%;z-index:2;cursor:none}
+.hit.prev{left:0}.hit.next{right:0}
+.dot{position:absolute;z-index:3;width:9px;height:9px;border-radius:50%;background:currentColor;pointer-events:none}
+.dot.l{left:10px;top:50%}.dot.r{right:10px;top:50%}
+.cursor{position:fixed;z-index:30;width:12px;height:12px;border-radius:50%;background:var(--ink);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity .15s}
+body.light .cursor{background:#fff}
+.info{position:absolute;left:0;right:0;bottom:0;z-index:4;display:grid;justify-items:center;padding:40px 16px 10px}
+.cred{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;max-width:760px;text-align:center;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none}
+.info.open .cred{opacity:1;transform:none;pointer-events:auto}
+.cred li{max-width:220px}
+.cred button{text-decoration:underline;text-underline-offset:3px}
+.tog{width:44px;height:36px;display:grid;place-items:center;margin-top:6px;cursor:pointer}
+.tog::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;transition:transform .3s}
+.tog:hover::before,.info.open .tog::before{transform:scale(1.4)}
+.idx{position:absolute;inset:0;z-index:6;overflow:auto;background:var(--paper);color:var(--ink);display:none;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 12px;align-content:start;padding:70px max(3vw,16px) 60px}
+.idx.on{display:grid}
+.idx button{display:grid;gap:6px;text-align:left;text-transform:uppercase;color:var(--mute)}
+.idx .th{display:flex;gap:4px;aspect-ratio:4/3;background:#f1f0ed}
+.idx .th img{flex:1;width:0;height:100%;object-fit:cover}
+.idx button:hover .th{opacity:.75}
+.idx button[aria-current]{color:var(--ink)}
+body.idx-open .top{opacity:0;pointer-events:none}
+
+/* Información */
+.veil{position:fixed;inset:0;z-index:15;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);display:grid;align-content:start;justify-items:center;padding:44px 20px 60px;text-align:center;text-transform:uppercase;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.veil.on{opacity:1;visibility:visible;transition:opacity .4s}
+.veil p{max-width:860px;text-wrap:balance}
+.veil .links{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px}
+.veil .links a{text-decoration:underline;text-underline-offset:3px}
+.veil .credit{position:absolute;bottom:16px;left:0;right:0;color:var(--mute)}
+
+/* Menú y nombre */
+.mark{position:fixed;top:14px;left:max(2.2vw,16px);z-index:21;text-transform:uppercase;color:#fff;transition:opacity .3s,color .3s}
+body.ink .mark{color:var(--ink)}
+body.home .mark{opacity:0;pointer-events:none}
+.top{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:20;display:flex;justify-content:center;pointer-events:none;color:#fff;text-transform:uppercase;transition:color .3s,top .45s,transform .45s,opacity .3s}
+body.ink .top,body.in-veil .top{color:var(--ink)}
+body.home .top{top:22px;transform:none}
+.nav{display:flex;flex-wrap:nowrap;white-space:nowrap;justify-content:center;gap:20px;padding:0 16px;pointer-events:auto}
+.nav a{padding:6px 0}
+.nav a:hover,.nav a[aria-current]{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+@media(max-width:700px){
+  .slide.duo img,.slide.solo img{inset:0;top:0;height:100%;width:100%;max-width:none}
+  .slide.full img{object-fit:contain;inset:auto 0;top:50%;height:auto;transform:translateY(-50%)}
+  .slide.yt{background:var(--paper)}
+  .slide.yt iframe{width:100vw;height:56.25vw}
+  .hit{cursor:auto}.cursor{display:none}
+  .idx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{gap:12px;font-size:10.5px;padding:0 8px}
+}
+</style>
 </head>
-<body>
- 
-<header class="site-header">
-  <a class="wordmark" href="index.html">Ainhoa Agüera</a>
-  <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
-    <span></span><span></span>
-  </button>
-  <nav class="site-nav" id="siteNav">
-    <a href="index.html" aria-current="page">Trabajo</a>
-    <a href="about.html">Sobre mí</a>
-    <a href="contact.html">Contacto</a>
+<body class="home">
+
+<div class="hero" aria-hidden="true">
+  <video id="heroVid" src="/fotos/portada.mp4" poster="/fotos/portada.jpg" autoplay muted loop playsinline></video>
+</div>
+<div class="welcome"><h1>Ainhoa<br>Agüera</h1></div>
+
+<section class="set" id="set" aria-live="polite">
+  <div class="slide" id="slide"></div>
+  <button class="hit prev" id="prev" aria-label="Anterior"></button>
+  <button class="hit next" id="next" aria-label="Siguiente"></button>
+  <span class="dot l"></span><span class="dot r"></span>
+  <div class="idx" id="idx"></div>
+  <div class="info" id="info">
+    <ul class="cred" id="cred"></ul>
+    <button class="tog" id="tog" aria-expanded="false" aria-label="Ver créditos"></button>
+  </div>
+</section>
+<span class="cursor" id="cursor"></span>
+
+<section class="veil" id="informacion">
+  <p id="bio">Ainhoa Agüera (Almería, 2000) es artista multidisciplinar y estilista de moda.</p>
+  <div class="links">
+    <a id="mail" href="mailto:ainhoa.aguera.ag@gmail.com">ainhoa.aguera.ag@gmail.com</a>
+    <a id="ig" href="https://www.instagram.com/ainhoa.aguera" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <p class="credit">Diseño y desarrollo Triviño Studio</p>
+</section>
+
+<a class="mark" href="#">Ainhoa Agüera</a>
+<header class="top">
+  <nav class="nav" aria-label="Secciones">
+    <a href="#estilismo">Estilismo</a>
+    <a href="#set-design">Set design</a>
+    <a href="#obra-personal">Obra personal</a>
+    <a href="#informacion">Información</a>
   </nav>
 </header>
- 
-<main data-source="content/inicio.json">
-  <section class="intro-line">
-    <p data-field="frase">Estilista de moda &amp; artista multidisciplinar</p>
-  </section>
- 
-  <section class="cat-links">
- 
-    <a class="cat-link" href="estilismo.html">
-      <img src="fotos/estilismo/estilismos1.0.jpg" data-field="portada_estilismo" alt="Estilismo" onerror="this.closest('.cat-link').classList.add('is-empty')">
-      <span class="cat-link-label">Estilismo</span>
-    </a>
- 
-    <a class="cat-link" href="arte.html">
-      <img src="fotos/set-design/set_5.jpg" data-field="portada_set_design" alt="Set Designer" onerror="this.closest('.cat-link').classList.add('is-empty')">
-      <span class="cat-link-label">Set Designer</span>
-    </a>
- 
-    <a class="cat-link" href="personal.html">
-      <img src="fotos/personal/personal1.1.jpg" data-field="portada_personal" alt="Obra personal" onerror="this.closest('.cat-link').classList.add('is-empty')">
-      <span class="cat-link-label">Obra personal</span>
-    </a>
- 
-  </section>
-</main>
- 
-<script src="script.js"></script>
+
+<script>
+{
+const SECTIONS = {
+  'estilismo':     {name:'Estilismo',     src:'/content/estilismo.json'},
+  'set-design':    {name:'Set design',    src:'/content/set-design.json'},
+  'obra-personal': {name:'Obra personal', src:'/content/personal.json'}
+};
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getJSON = url => fetch(url, {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
+const ytId = url => (String(url || '').match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{11})/) || [])[1];
+const mobile = () => innerWidth <= 700;
+const set = $('set'), slide = $('slide'), idx = $('idx'), vid = $('heroVid'), cu = $('cursor');
+let cur = null, slides = [], pos = 0, token = 0, wasMobile = mobile();
+
+// Medidas de cada foto (para saber si es vertical u horizontal)
+const ratios = new Map();
+const ratio = src => ratios.has(src) ? Promise.resolve(ratios.get(src)) : new Promise(res => {
+  const im = new Image();
+  im.onload = () => { const r = im.naturalWidth / im.naturalHeight; ratios.set(src, r); res(r); };
+  im.onerror = () => res(null);
+  im.src = src;
+});
+
+// Cada proyecto se parte en pliegos: verticales de dos en dos, horizontales y vídeos solos a sangre
+async function projectSlides(it, sec){
+  const out = [], meta = {t:(it.titulo || '').trim(), s:(it.subtitulo || '').trim(), cat: sec.name};
+  const id = ytId(it.video);
+  if (id) out.push({k:'yt', id, it:meta});
+  const imgs = (it.imagenes || []).filter(Boolean);
+  const rs = await Promise.all(imgs.map(ratio));
+  let buf = [];
+  const flush = () => { if (buf.length) { out.push({k: buf.length === 2 ? 'duo' : 'solo', imgs: buf, it:meta}); buf = []; } };
+  imgs.forEach((src,k) => {
+    if (rs[k] === null) return;
+    if (rs[k] > 1.1) { flush(); out.push({k:'full', imgs:[src], it:meta}); }
+    else { buf.push(src); if (buf.length === 2 || mobile()) flush(); }
+  });
+  flush();
+  return out;
+}
+
+const cache = {};
+async function load(h){
+  const my = ++token, sec = SECTIONS[h];
+  cur = h; slides = []; pos = 0;
+  slide.innerHTML = ''; idx.innerHTML = ''; $('cred').innerHTML = '';
+  let items = cache[h];
+  if (!items) { try { items = cache[h] = await getJSON(sec.src); } catch (e) { console.error(e); items = []; } }
+  const jobs = (Array.isArray(items) ? items : []).map(it => projectSlides(it, sec)); // se cargan en paralelo
+  for (const job of jobs) {
+    const got = await job;
+    if (my !== token) return;
+    const first = !slides.length;
+    slides.push(...got);
+    if (first && slides.length) show(0); else if (slides.length) credits();
+  }
+  idx.innerHTML = slides.map((s,k) => '<button data-k="' + k + '"><span class="th">' +
+    (s.k === 'yt' ? '<img loading="lazy" src="https://i.ytimg.com/vi/' + esc(s.id) + '/hqdefault.jpg" alt="">' : s.imgs.map(src => '<img loading="lazy" src="' + esc(src) + '" alt="">').join('')) +
+    '</span><span>' + esc(s.it.t || s.it.cat) + '</span></button>').join('');
+  markIdx();
+}
+function credits(){
+  const s = slides[pos]; if (!s) return;
+  const rows = [s.it.cat, s.it.t, s.it.s, (pos+1) + ' / ' + slides.length].filter(Boolean);
+  $('cred').innerHTML = rows.map(r => '<li>' + esc(r) + '</li>').join('') + '<li><button id="idxBtn">Índice</button></li>';
+}
+function markIdx(){ idx.querySelectorAll('[data-k]').forEach(b => b.toggleAttribute('aria-current', +b.dataset.k === pos)); }
+function paint(){
+  const h = location.hash.slice(1), s = cur && slides[pos];
+  const onWhite = !!(s && ((s.k === 'duo' || s.k === 'solo') !== mobile())) || h === 'informacion' || idx.classList.contains('on');
+  document.body.classList.toggle('ink', onWhite);
+  document.body.classList.toggle('light', !onWhite);
+}
+function show(i){
+  if (!slides.length) return;
+  pos = (i + slides.length) % slides.length; const s = slides[pos], my = token;
+  slide.classList.add('fade');
+  const ready = s.k === 'yt' ? Promise.resolve() : Promise.all(s.imgs.map(src => { const im = new Image(); im.src = src; return im.decode().catch(()=>{}); }));
+  ready.then(() => {
+    if (my !== token || slides[pos] !== s) return;
+    const side = pos % 2 ? 'r' : 'l';
+    slide.className = 'slide ' + s.k;
+    slide.innerHTML = s.k === 'yt'
+      ? '<iframe src="https://www.youtube.com/embed/' + esc(s.id) + '?autoplay=1&mute=1&loop=1&playlist=' + esc(s.id) + '&controls=0&modestbranding=1&rel=0&playsinline=1" title="' + esc(s.it.t || 'Vídeo') + '" allow="autoplay; encrypted-media"></iframe>'
+      : s.imgs.map((src,k) => '<img class="' + (s.k === 'duo' ? (k ? 'r' : 'l') : s.k === 'solo' ? side : '') + '" src="' + esc(src) + '" alt="' + esc([s.it.t, s.it.s].filter(Boolean).join(', ') || s.it.cat) + '">').join('');
+    paint();
+  });
+  [slides[(pos+1)%slides.length], slides[(pos-1+slides.length)%slides.length]].forEach(n => (n.imgs || []).forEach(src => { new Image().src = src; }));
+  credits(); markIdx();
+}
+function toggleIdx(on){ idx.classList.toggle('on', on); document.body.classList.toggle('idx-open', on); paint(); }
+function toggleInfo(on){ $('info').classList.toggle('open', on); $('tog').setAttribute('aria-expanded', on); }
+function route(){
+  const h = location.hash.slice(1);
+  document.body.classList.toggle('home', !h);
+  $('informacion').classList.toggle('on', h === 'informacion');
+  document.body.classList.toggle('in-veil', h === 'informacion');
+  document.querySelectorAll('.nav a').forEach(a => a.toggleAttribute('aria-current', !!h && a.getAttribute('href') === '#' + h));
+  if (SECTIONS[h]) {
+    if (cur !== h) { toggleIdx(false); toggleInfo(false); load(h); }
+    set.classList.add('on'); vid.pause();
+  } else if (h !== 'informacion') {
+    set.classList.remove('on'); cur = null; token++; vid.play().catch(()=>{});
+  }
+  paint();
+}
+$('prev').onclick = () => show(pos - 1);
+$('next').onclick = () => show(pos + 1);
+$('tog').onclick = () => toggleInfo(!$('info').classList.contains('open'));
+$('cred').onclick = e => { if (e.target.id === 'idxBtn') toggleIdx(true); };
+idx.onclick = e => { const b = e.target.closest('[data-k]'); if (b) show(+b.dataset.k); toggleIdx(false); };
+$('informacion').onclick = e => { if (!e.target.closest('a')) history.back(); };
+['prev','next'].forEach(id => {
+  $(id).addEventListener('mousemove', e => { cu.style.left = e.clientX + 'px'; cu.style.top = e.clientY + 'px'; cu.style.opacity = 1; });
+  $(id).addEventListener('mouseleave', () => { cu.style.opacity = 0; });
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (idx.classList.contains('on')) toggleIdx(false); else location.hash = ''; }
+  if (!cur) return;
+  if (e.key === 'ArrowRight') show(pos + 1);
+  if (e.key === 'ArrowLeft') show(pos - 1);
+});
+addEventListener('resize', () => { if (cur && mobile() !== wasMobile) { wasMobile = mobile(); load(cur); } paint(); });
+let tx = null;
+set.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+set.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(pos + (d < 0 ? 1 : -1)); tx = null; });
+addEventListener('hashchange', route);
+
+// Textos y vídeo de portada desde el CMS
+getJSON('/content/sobre-mi.json').then(d => {
+  if (d.texto) $('bio').textContent = d.texto;
+  if (d.email) { $('mail').href = 'mailto:' + d.email; $('mail').textContent = d.email; }
+  if (d.instagram) $('ig').href = d.instagram;
+}).catch(console.error);
+getJSON('/content/inicio.json').then(d => {
+  if (d.video_portada && d.video_portada !== vid.getAttribute('src')) { vid.src = d.video_portada; if (!location.hash) vid.play().catch(()=>{}); }
+}).catch(console.error);
+
+route();
+}
+</script>
 </body>
 </html>
