@@ -7,7 +7,7 @@
 <meta name="description" content="Ainhoa Agüera. Artista multidisciplinar y estilista de moda. Estilismo, set design y obra personal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Schibsted+Grotesk:wght@600&display=swap" rel="stylesheet">
 <style>
 /* Todo el contenido (fotos, textos, vídeo de portada) viene de content/*.json,
    que Ainhoa edita desde Pages CMS. Este archivo solo lo pinta.
@@ -29,8 +29,9 @@ html{-webkit-tap-highlight-color:transparent}
 /* Portada */
 .hero{position:fixed;inset:0;background:#8fa3b0 url(/fotos/portada.jpg) center/cover}
 .hero video{width:100%;height:100%;object-fit:cover;display:block}
-.welcome{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;pointer-events:none;transition:opacity .45s}
-.welcome h1{font:400 clamp(56px,12.5vw,220px)/.86 var(--sans);letter-spacing:-.055em;color:#fff}
+.welcome{position:fixed;left:0;right:0;bottom:14px;z-index:5;display:flex;justify-content:center;pointer-events:none;transition:opacity .45s}
+.welcome h1{flex:none;font:600 60px/1 'Schibsted Grotesk',var(--sans);letter-spacing:-.07em;white-space:nowrap;color:#fff;visibility:hidden}
+.welcome h1.fit{visibility:visible}
 body:not(.home) .welcome{opacity:0}
 
 /* Pase de fotos */
@@ -106,7 +107,7 @@ body.home .top{top:22px;transform:none}
 <div class="hero" aria-hidden="true">
   <video id="heroVid" src="/fotos/portada.mp4" poster="/fotos/portada.jpg" autoplay muted loop playsinline></video>
 </div>
-<div class="welcome"><h1>Ainhoa<br>Agüera</h1></div>
+<div class="welcome"><h1 id="name">Ainhoa Agüera</h1></div>
 
 <section class="set" id="set" aria-live="polite">
   <div class="slide" id="slide"></div>
@@ -279,6 +280,19 @@ getJSON('/content/sobre-mi.json').then(d => {
 getJSON('/content/inicio.json').then(d => {
   if (d.video_portada && d.video_portada !== vid.getAttribute('src')) { vid.src = d.video_portada; if (!location.hash) vid.play().catch(()=>{}); }
 }).catch(console.error);
+
+// El nombre de la portada mide lo mismo que el menú de arriba
+function fitName(){
+  const h1 = $('name'), links = document.querySelectorAll('.nav a');
+  const w = links[links.length-1].getBoundingClientRect().right - links[0].getBoundingClientRect().left;
+  h1.style.fontSize = '100px';
+  const tw = h1.getBoundingClientRect().width;
+  if (w > 0 && tw > 0) h1.style.fontSize = (100 * w / tw) + 'px';
+  h1.classList.add('fit');
+}
+addEventListener('resize', fitName);
+document.fonts.ready.then(fitName);
+fitName();
 
 route();
 }
